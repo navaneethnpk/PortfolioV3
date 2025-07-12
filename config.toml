@@ -1,3 +1,4 @@
 baseURL = 'https://navaneethnpk.github.io/PortfolioV3/'
 languageCode = 'en-us'
 title = 'NavaneethPK'
+theme = "console"
