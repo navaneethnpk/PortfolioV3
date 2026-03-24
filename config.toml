@@ -1,4 +1,24 @@
-baseURL = 'https://navaneethnpk.github.io/PortfolioV3/'
+baseURL = 'https://navaneethpk.com'
 languageCode = 'en-us'
 title = 'NavaneethPK'
 theme = "console"
+
+[params]
+  # Cutting off the page title to two chars for mobile (console-demo -> co)
+  titleCutting = true
+
+  # Set the animation style -- https://animate.style/
+  # To disable animations, please remove or comment animationStyle parameter
+  animateStyle = "animated zoomIn fast" 
+
+  [[params.navlinks]]
+  name = "profile/"
+  url = "profile/"
+
+  [[params.navlinks]]
+  name = "research/"
+  url = "research/"
+
+  [[params.navlinks]]
+  name = "extras/"
+  url = "extras/"
