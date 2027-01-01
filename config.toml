@@ -1,11 +1,13 @@
 baseURL = 'https://navaneethpk.com'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'NavaneethPK'
 theme = "console"
+disableKinds = ["taxonomy", "term"]
+enableGitInfo = true
 
 [params]
   # Cutting off the page title to two chars for mobile (console-demo -> co)
-  titleCutting = true
+  titleCutting = false
 
   # Set the animation style -- https://animate.style/
   # To disable animations, please remove or comment animationStyle parameter
@@ -22,3 +24,6 @@ theme = "console"
   [[params.navlinks]]
   name = "extras/"
   url = "extras/"
+
+[frontmatter]
+  lastmod = [":git"]

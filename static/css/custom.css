@@ -1,0 +1,174 @@
+/* This load after the theme's CSS, so they override it. */
+
+/* Fonts: Roboto for text, the theme's Roboto Mono for everything else */
+@font-face {
+    font-family: "Roboto";
+    src: url("../fonts/Roboto-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("../fonts/Roboto-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+}
+
+p, li {
+    font-family: "Roboto", sans-serif;
+}
+
+.terminal-menu li {
+    font-family: var(--font-stack);
+}
+
+p em, li em {
+    font-family: inherit;
+}
+
+/* Home page top: name, role and photo (.me), then the links row (.links).
+   The @media blocks adjust it for dark mode and phones. */
+.me {
+    display: grid;
+    grid-template: "name photo" 1fr "role photo" auto "line line" auto / 1fr auto;
+    column-gap: 1.5rem;
+    margin-top: 4rem;
+}
+
+.me h1 {
+    grid-area: name;
+    align-self: end;
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+    word-spacing: -0.2em;
+    white-space: nowrap;
+}
+
+.me h1::after {
+    content: none;
+}
+
+.me p {
+    grid-area: role;
+    margin: 0.9rem 0 1.5rem;
+    line-height: 1.55;
+    color: var(--secondary-color);
+}
+
+.me img {
+    grid-area: photo;
+    display: block;
+    width: 11rem;
+}
+
+.me::after {
+    content: "";
+    grid-area: line;
+    height: 1px;
+    background: var(--progress-bar-background);
+}
+
+.links {
+    margin: 1rem 0 2.25rem;
+    font-family: var(--font-stack);
+    font-size: min(0.94rem, 3.7vw);
+    color: var(--secondary-color);
+}
+
+.links a {
+    white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+    .me {
+        background: var(--background-color);
+        isolation: isolate;
+    }
+
+    .me img {
+        mix-blend-mode: lighten;
+    }
+}
+
+@media (max-width: 34rem) {
+    .me {
+        grid-template: "name photo" auto "line line" auto "role role" auto / 1fr auto;
+        column-gap: 0.5rem;
+        margin-top: 2rem;
+    }
+
+    .me h1 {
+        margin-bottom: 1rem;
+        font-size: min(1.9rem, 8.2vw);
+    }
+
+    .me p {
+        margin: 1rem 0 0;
+    }
+
+    .me img {
+        width: min(7rem, 28vw);
+    }
+}
+
+/* Links: underline slides in on hover */
+a {
+    background: linear-gradient(var(--primary-color), var(--primary-color)) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.2s;
+}
+
+a:hover {
+    background-color: transparent;
+    background-size: 100% 1px;
+    color: var(--primary-color);
+}
+
+/* Spacing around headings, paragraphs and lists (1rem = 16px) */
+h2 {
+    width: fit-content;
+    margin: 2rem 0 0;
+    padding-bottom: 15px;
+    overflow: hidden;
+}
+
+h2::after {
+    content: "----------------------------------------------------------------------------------------------------";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    white-space: nowrap;
+}
+
+h1 + h2, h2 + ul {
+    margin-top: 0;
+}
+
+p, p + ul {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+}
+
+p:has(+ ul) {
+    margin-bottom: 0.3rem;
+}
+
+/* Figures: caption under the image. .small makes one image narrower */
+figure {
+    margin: 0;
+}
+
+figure.small img {
+    width: min(100%, 36rem);
+}
+
+figcaption p {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    text-align: left;
+}

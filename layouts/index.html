@@ -1,5 +1,15 @@
 {{ define "main" }}
 
+<div class="me">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.role }}<br>{{ .Params.place }}</p>
+    <img src="{{ "profilepic.jpg" | absURL }}" alt="Photo of {{ .Title }}">
+</div>
+
+<p class="links">
+    {{- range $index, $link := .Params.links }}{{ if $index }} / {{ end }}<a href="{{ $link.url }}">{{ $link.name }}</a>{{ end -}}
+</p>
+
 {{ .Content }}
 
 {{ end }}
